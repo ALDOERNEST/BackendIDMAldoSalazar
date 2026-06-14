@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    // https://mvnrepository.com/artifact/com.intuit.karate/karate-junit5
+    testImplementation("com.intuit.karate:karate-junit5:1.4.1")
+    // https://mvnrepository.com/artifact/com.intuit.karate/karate-core
+    implementation("com.intuit.karate:karate-core:1.4.1")
+}
+
+test {
+    useJUnitPlatform()
+    // Pass karate options to runtime
+    systemProperty "karate.options", System.properties.getProperty("karate.options")
+    systemProperty "karate.env", System.properties.getProperty("karate.env")
+    systemProperty "feature", System.properties.getProperty("feature")
+    systemProperty "environment", System.properties.getProperty("environment")
+    systemProperty "user", System.properties.getProperty("user")
+    systemProperty "resetUsers", System.properties.getProperty("resetUsers")
+    systemProperty "resetUserBy", System.properties.getProperty("resetUserBy")
+    systemProperty "clientId", System.properties.getProperty("clientId")
+    systemProperty "username", System.properties.getProperty("username")
+    systemProperty "userId", System.properties.getProperty("userId")
+    systemProperty "password", System.properties.getProperty("password")
+    systemProperty "provider", System.properties.getProperty("provider")
+    // Ensure tests always run
+    outputs.upToDateWhen { false }
+}
